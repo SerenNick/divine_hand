@@ -1,17 +1,6 @@
 import wx
-from win32ui import CreateStatusBar
+from core.methods import get_selected_files, to_clipboard, set_sb
 
-# from core.selector import get_selected_files, copy_to_clipboard
-from core.methods import *
-
-
-RGB = {'g' : (200, 255, 200), # light green
-       'dg': (125, 250, 125), # green
-       'y' : (255, 255, 150), # yellow
-       'o' : (255, 200,  50), # orange
-       'r' : (255, 175, 175), # red
-       'b' : (161, 219, 240)  # blue
-       }
 
 class Window(wx.Frame):
     def __init__(self):
@@ -51,7 +40,7 @@ class Window(wx.Frame):
             wx.TheClipboard.SetData(wx.TextDataObject(text))
             wx.TheClipboard.Close()
         else:
-            self.set_sb('r', 'не удалось открыть буфер обмена')
+            self.set_sb('r', 'не удалось скопировать в буфер обмена')
             return
 
         self.outputs.Clear()
@@ -61,10 +50,4 @@ class Window(wx.Frame):
         self.set_sb('g', f'Скопировано: {len(items)}')
 
     def set_sb(self, color, msg):
-        if not color:
-            self.sb.SetBackgroundColour(wx.NullColour)
-        else:
-            self.sb.SetBackgroundColour(wx.Colour(RGB[color]))
-        if msg:
-            self.sb.SetStatusText(msg)
-        self.sb.Refresh()
+        set_sb(self.sb, color, msg)
